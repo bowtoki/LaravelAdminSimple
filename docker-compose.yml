@@ -1,0 +1,86 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: web_server_vpa
+    ports:
+      - "8081:80"
+    volumes:
+      - ./laravel:/var/www
+      - ./.docker/laravel/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+
+  app:
+    build:
+      context: ./laravel
+      dockerfile: ../.docker/laravel/Dockerfile
+    container_name: app_server_vpa
+    volumes:
+      - ./laravel:/var/www
+      - ../hls_video:/var/www/hls_video
+      - ./.docker/laravel/php/php.ini:/usr/local/etc/php/conf.d/php.ini
+      - ./.docker/laravel/supervisor/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf
+    environment:
+      - PHP_OPCACHE_VALIDATE_TIMESTAMPS=1
+    depends_on:
+      - db
+
+  node-hls:
+    build:
+      context: ./hls-server
+      dockerfile: ../.docker/node-hls/Dockerfile
+    container_name: app_server_node_vpa
+    volumes:
+      - ./hls-server:/app
+      - /app/node_modules
+      - ../hls_video:/app/videos
+    ports:
+      - "4000:4000"
+
+  db:
+    image: mysql:8.0
+    container_name: data_server_vpa
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: spakGo_db
+    ports:
+      - "33069:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql 
+
+  db_test:
+    image: mysql:8.0
+    container_name: data_test_server_vpa
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: spakGo_test_db
+    ports:
+      - "33070:3306"
+
+  # aerospike:
+  #   image: aerospike/aerospike-server
+  #   container_name: aerospike_server_vpa
+  #   ports:
+  #     - "3000:3000"
+  #   volumes:
+  #     - aerospike_data:/opt/aerospike/data
+  
+  # worker:
+  #   build:
+  #     context: ./laravel
+  #     dockerfile: ../.docker/laravel/Dockerfile
+  #   container_name: worker_server_vpa
+  #   command: php /var/www/artisan queue:work --sleep=3 --tries=3 --timeout=900
+  #   volumes:
+  #     - ./laravel:/var/www
+  #     - ./.docker/laravel/php/php.ini:/usr/local/etc/php/conf.d/php.ini
+  #   restart: unless-stopped
+  #   environment:
+  #     - PHP_OPCACHE_VALIDATE_TIMESTAMPS=1
+  #   depends_on:
+  #     - app
+  #     - db
+
+volumes:
+  mysql_data:
+  aerospike_data:

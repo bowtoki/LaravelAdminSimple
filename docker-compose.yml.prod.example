@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+
+  node-hls:
+    build:
+      context: ./hls-server
+      dockerfile: ../.docker/node-hls/Dockerfile.prod
+    container_name: node_server
+    volumes:
+      - ./hls-server:/app
+      - /app/node_modules
+      - ./laravel/storage/app/public/uploads/videos/hls:/app/videos
+    ports:
+      - "4000:4000"
+
+  db:
+    image: mysql:8.0
+    container_name: data_server_prod
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: spakGo_db
+    ports:
+      - "33070:3306"
+
+  db_test:
+    image: mysql:8.0
+    container_name: data_test_server_prod
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: spakGo_test_db
+    ports:
+      - "33071:3306"

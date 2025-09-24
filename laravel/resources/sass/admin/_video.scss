@@ -1,0 +1,101 @@
+//index
+.avatar-video {
+    width: 50px;
+    height: 50px;
+    object-fit:cover;
+    border-radius: 10px
+}
+.style-draft, .style-processing, .style-published, .style-error_converted, .style-ready, .style-converted {
+    display: inline-block;
+    padding: 0.4rem 0.6em;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+}
+.style-draft {
+    color: #F6C025 !important;
+    background-color: #FFF8DD;
+}
+.style-processing {
+    color: #379BFF !important;
+    background-color: #E9F3FF;
+}
+.style-published {
+    color: #16C653 !important;
+    background-color: #DFFFE9;
+}
+.style-error_converted {
+    color: #ff0000 !important;
+    background-color: #ffebeb;
+}
+.style-ready {
+    color: #ff00dd !important;
+    background-color: #f5c5ff;
+}
+.style-converted {
+    color: #ff7b00 !important;
+    background-color: #ffd2a8;
+}
+.mw-100 {
+    min-width: 100px;
+}
+#filterPopup {
+    display:none;
+    position:absolute;
+    z-index:1000;
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.15);
+    width:300px;
+}
+
+//Create
+.upload-video {
+    padding: 5px 10px;
+    margin-left: 5px
+}
+#video-preview {
+    width: 400px;
+    border-radius: 10px;
+}
+.dz-preview .dz-image img {
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    border-radius: 4px;
+}
+.dz-preview .dz-image {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+}
+@media(max-width: 1200px) {
+    .action-multiple {
+        justify-content: flex-start !important;
+    }
+}
+@media(max-width: 768px) {
+    .multiple-filter-tool {
+        .ki-duotone.ki-magnifier{
+            top: 11px;
+        }
+    }
+}
+@media(max-width: 610px) {
+    .multiple-filter-tool {
+        flex-wrap: wrap;
+    }
+}
+@media (max-width: 576px) {
+    #video-preview {
+        width: 100%;
+    }
+}
